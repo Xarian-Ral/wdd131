@@ -1,0 +1,131 @@
+:root {
+  --blue: #02529c;
+  --red: #dc1e35;
+  --white: #ffffff;
+  --text: #1a1a1a;
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --heading-font: "Georgia", serif;
+  --body-font: "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--body-font);
+  color: var(--text);
+  background: #f2f5f9;
+}
+
+header {
+  background: var(--blue);
+  padding: 1rem;
+  text-align: center;
+  border-bottom: 4px solid var(--red);
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--heading-font);
+  color: var(--white);
+  font-size: 2rem;
+}
+
+.hero {
+  display: block;
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+main {
+  position: relative;
+}
+
+.data,
+.weather {
+  background: var(--card-bg);
+  border: 2px solid var(--blue);
+  border-radius: 8px;
+  margin: 1rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--heading-font);
+  color: var(--blue);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  gap: 0.4rem 1rem;
+  margin: 0;
+  text-align: left;
+}
+
+dt {
+  font-weight: bold;
+}
+
+dd {
+  margin: 0;
+}
+
+.weather-icon {
+  display: block;
+  margin: 0 auto 0.75rem;
+}
+
+footer {
+  background: var(--blue);
+  color: var(--white);
+  text-align: center;
+  padding: 1rem;
+  border-top: 4px solid var(--red);
+  font-size: 0.9rem;
+}
+
+footer p {
+  margin: 0.25rem 0;
+}
+
+@media (min-width: 700px) {
+  h1 {
+    font-size: 2.75rem;
+  }
+
+  .data,
+  .weather {
+    position: absolute;
+    margin: 0;
+    text-align: left;
+  }
+
+  .data {
+    top: 2rem;
+    left: 1.5rem;
+  }
+
+  .weather {
+    bottom: 2rem;
+    right: 1.5rem;
+  }
+
+  .weather-icon {
+    display: none;
+  }
+
+  .weather h2::after {
+    content: "⛅";
+    margin-left: 0.5rem;
+  }
+}
