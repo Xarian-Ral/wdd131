@@ -1,0 +1,63 @@
+body {
+  font-family: "Lato", sans-serif;
+  margin: 0;
+}
+
+header, footer {
+  background: #1a3a5c;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 0.4rem 0.8rem;
+}
+
+nav a.active, nav a:hover {
+  background: white;
+  color: #1a3a5c;
+}
+
+main h2 { text-align: center; }
+
+#temple-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 1rem 2rem;
+}
+
+figure {
+  margin: 0;
+  padding: 1rem;
+  background: #ececec;
+  border: 1px solid #ccc;
+  text-align: center;
+}
+
+figure h3 { font-size: 1.6rem; margin: 0.5rem 0; }
+figure p  { margin: 0.1rem 0; }
+
+.label {
+  font-variant: small-caps;
+  color: #3b1a6b;
+  font-weight: bold;
+}
+
+figure img {
+  width: 100%;
+  height: auto;
+  margin-top: 1rem;
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.6);
+}

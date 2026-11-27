@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filtered Temples</title>
+    <meta name="description" content="Browse temples by size and age.">
+    <link rel="stylesheet" href="styles/filtered-temples.css">
+    <script src="scripts/filtered-temples.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Listed Temples</h1>
+        <nav>
+            <ul>
+                <li><a href="#" data-filter="home" class="active">Home</a></li>
+                <li><a href="#" data-filter="old">Old</a></li>
+                <li><a href="#" data-filter="new">New</a></li>
+                <li><a href="#" data-filter="large">Large</a></li>
+                <li><a href="#" data-filter="small">Small</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+       <h2 id="page-title">Home</h2>
+       <section id="temple-grid"></section>
+    </main>
+    
+    <footer>
+        <p>&copy; <span id="current-year"></span> | Xander Wilcox | Munds Park, AZ</p>
+        <p>Last Modified: <span id="last-modified"></span></p>
+        </footer>
+</body>
+</html>    
