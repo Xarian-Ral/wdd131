@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Website planning document for Recovered Project Gestalt Files, an interactive flipbook of seven illustrated entries with background music.">
+  <title>Recovered Project Gestalt Files | Site Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="siteplan.css">
+</head>
+<body>
+  <header>
+    <svg class="logo" viewBox="0 0 100 100" role="img" aria-labelledby="logo-title">
+      <title id="logo-title">Recovered Project Gestalt Files logo: an open book inside a circle</title>
+      <circle cx="50" cy="50" r="48" fill="#f6efe3"/>
+      <path d="M50 32 C40 25 28 25 20 28 V66 C28 63 40 63 50 70 Z" fill="#3c4653"/>
+      <path d="M50 32 C60 25 72 25 80 28 V66 C72 63 60 63 50 70 Z" fill="#d9ccb0" stroke="#3c4653" stroke-width="2"/>
+      <path d="M50 32 V70" stroke="#1c1811" stroke-width="2"/>
+    </svg>
+    <div>
+      <p class="eyebrow">Website Planning Document</p>
+      <h1>Recovered Project Gestalt Files</h1>
+    </div>
+  </header>
+
+  <main>
+    <section id="site-name">
+      <h2>Site Name</h2>
+      <p><strong>Recovered Project Gestalt Files</strong> &mdash; the name frames the site as a set of archived documents found and restored, which matches the feel of a flipbook of file entries. The book logo above will appear in the header.</p>
+      <p>Optional domain availability: <code>gestalt-files.net</code></p>
+    </section>
+
+    <section id="site-purpose">
+      <h2>Site Purpose</h2>
+      <p>The site is a fan-made interactive flipbook that showcases seven illustrated entries of Project Gestalt from the game NieR Replicant, offering a small look into its story. Visitors turn through the entries (<code>entry1.png</code> through <code>entry7.png</code>) one page at a time using Previous and Next buttons, with page-turn animations.</p>
+      <p>Two looping background soundtracks set the mood. A music toggle button turns the music on and off and plays a short sound effect each time it is pressed.</p>
+    </section>
+
+    <section id="scenarios">
+      <h2>Scenarios</h2>
+      <ul>
+        <li>How do I move to the next entry, or go back to one I already read?</li>
+        <li>How do I turn the background music off if I want to read in silence?</li>
+        <li>Which entry am I on, and how many are left?</li>
+        <li>Can I read the entries comfortably on my phone?</li>
+      </ul>
+    </section>
+
+    <section id="color-schema">
+      <h2>Color Schema</h2>
+      <p>A muted, worn-paper palette with a cool slate accent suits the somber tone of the files.</p>
+      <ul class="swatches">
+        <li class="card">
+          <span class="swatch swatch-slate"></span>
+          <strong>#3c4653</strong>
+          <span>Headings, links, buttons</span>
+        </li>
+        <li class="card">
+          <span class="swatch swatch-paper"></span>
+          <strong>#f6efe3</strong>
+          <span>Page background, text on dark areas</span>
+        </li>
+        <li class="card">
+          <span class="swatch swatch-parchment"></span>
+          <strong>#d9ccb0</strong>
+          <span>Accents, underlines, borders</span>
+        </li>
+        <li class="card">
+          <span class="swatch swatch-ink"></span>
+          <strong>#1c1811</strong>
+          <span>Header, footer, paragraph text</span>
+        </li>
+      </ul>
+    </section>
+
+    <section id="typography">
+      <h2>Typography</h2>
+      <ul class="fonts">
+        <li class="card">
+          <span class="sample sample-heading">Aa</span>
+          <strong>Playfair Display</strong>
+          <span>Serif (Google Fonts). Used for the site name, section headings, and the page-number indicator.</span>
+        </li>
+        <li class="card">
+          <span class="sample sample-body">Aa</span>
+          <strong>Source Sans 3</strong>
+          <span>Sans-serif (Google Fonts). Used for paragraphs, lists, buttons, and captions.</span>
+        </li>
+      </ul>
+      <p>Fallbacks: Georgia, serif for headings; Arial, sans-serif for body text.</p>
+    </section>
+
+    <section id="wireframes">
+      <h2>Wireframes</h2>
+      <p>Both layouts show the home page: a header, the current entry image, the controls, and a footer.</p>
+
+      <div class="wireframes">
+        <figure>
+          <svg viewBox="0 0 220 400" role="img" aria-labelledby="mobile-title">
+            <title id="mobile-title">Mobile wireframe: header, large entry image, page indicator, Previous and Next buttons, music toggle, footer</title>
+            <rect class="wf-outer" x="5" y="5" width="210" height="390"/>
+            <rect class="wf-dark" x="5" y="5" width="210" height="45"/>
+            <text class="wf-light" x="110" y="33" text-anchor="middle">Gestalt Files</text>
+            <rect class="wf-box" x="25" y="62" width="170" height="200"/>
+            <text class="wf-text" x="110" y="166" text-anchor="middle">entry image</text>
+            <text class="wf-text" x="110" y="282" text-anchor="middle">Entry 1 of 7</text>
+            <rect class="wf-btn" x="25" y="294" width="75" height="30"/>
+            <text class="wf-light" x="62" y="314" text-anchor="middle">Previous</text>
+            <rect class="wf-btn" x="120" y="294" width="75" height="30"/>
+            <text class="wf-light" x="157" y="314" text-anchor="middle">Next</text>
+            <rect class="wf-btn" x="25" y="334" width="170" height="24"/>
+            <text class="wf-light" x="110" y="351" text-anchor="middle">Music: On / Off</text>
+            <rect class="wf-dark" x="5" y="370" width="210" height="25"/>
+            <text class="wf-light" x="110" y="387" text-anchor="middle">footer</text>
+          </svg>
+          <figcaption>Mobile view (single column)</figcaption>
+        </figure>
+
+        <figure>
+          <svg viewBox="0 0 500 340" role="img" aria-labelledby="desktop-title">
+            <title id="desktop-title">Desktop wireframe: header with music toggle, large entry image in the center with "previous" and "next" buttons on either side, page indicator, footer</title>
+            <rect class="wf-outer" x="5" y="5" width="490" height="330"/>
+            <rect class="wf-dark" x="5" y="5" width="490" height="45"/>
+            <text class="wf-light" x="25" y="33">Recovered Project Gestalt Files</text>
+            <rect class="wf-btn" x="370" y="14" width="110" height="26"/>
+            <text class="wf-light" x="425" y="32" text-anchor="middle">Music: On / Off</text>
+            <rect class="wf-btn" x="25" y="150" width="70" height="30"/>
+            <text class="wf-light" x="60" y="170" text-anchor="middle">Previous</text>
+            <rect class="wf-box" x="125" y="65" width="250" height="215"/>
+            <text class="wf-text" x="250" y="177" text-anchor="middle">entry image</text>
+            <rect class="wf-btn" x="405" y="150" width="70" height="30"/>
+            <text class="wf-light" x="440" y="170" text-anchor="middle">Next</text>
+            <text class="wf-text" x="250" y="300" text-anchor="middle">Entry 1 of 7</text>
+            <rect class="wf-dark" x="5" y="312" width="490" height="23"/>
+            <text class="wf-light" x="250" y="328" text-anchor="middle">footer</text>
+          </svg>
+          <figcaption>Desktop view (centered image with side buttons)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="assets">
+      <h2>Planned Files</h2>
+      <ul>
+        <li><code>index.html</code>, <code>styles.css</code>, <code>script.js</code></li>
+        <li>Images: <code>images/entry1.png</code> &ndash; <code>images/entry7.png</code></li>
+        <li>Audio: two background soundtracks and one toggle sound effect in <code>audio/</code></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Recovered Project Gestalt Files &mdash; WDD 131 &mdash; Site Plan</p>
+  </footer>
+</body>
+</html>
