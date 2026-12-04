@@ -1,0 +1,95 @@
+:root {
+  --plum-dark: #070506;
+  --plum-mid: #908ac8;
+  --ink: #1c1020;
+  --white: #ffffff;
+  --accent: #1b254b;
+  --optional: #00006b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Lato", Arial, sans-serif;
+  font-size: 1.1rem;
+  color: var(--ink);
+  background: var(--white);
+}
+
+header, footer {
+  background: var(--plum-dark);
+  color: var(--white);
+  text-align: center;
+  padding: 1rem;
+}
+h1 { margin: 0; font-size: 2.2rem; }
+footer p { margin: 0.3rem 0; }
+
+main { max-width: 640px; margin: 1.5rem auto; padding: 0 0.75rem; }
+
+form {
+  background: var(--plum-mid);
+  border: 2px solid #b9aeb9;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.field, fieldset { margin: 0 0 1.75rem; }
+
+label, legend { font-weight: 700; font-size: 1.25rem; }
+.field > label { display: block; margin-bottom: 0.4rem; }
+legend { padding: 0; margin-bottom: 0.4rem; }
+legend em { font-weight: 400; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+
+.optional { color: var(--optional); font-size: 1rem; }
+
+select, input[type="date"], input[type="text"], textarea {
+  width: 100%;
+  padding: 0.75rem;
+  font: inherit;
+  border: 2px solid #b9aeb9;
+  background: var(--white);
+}
+textarea { resize: vertical; }
+
+.rating-options { display: flex; justify-content: space-between; text-align: center; }
+.rating-option { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.rating-option label { font-weight: 400; font-size: 1rem; white-space: nowrap; }
+.rating-option input { width: 1.8rem; height: 1.8rem; margin: 0.4rem 0 0; }
+
+.check { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
+.check input { width: 1.6rem; height: 1.6rem; }
+.check label { font-weight: 400; }
+
+input[type="submit"], .button {
+  display: block;
+  width: 100%;
+  padding: 0.8rem;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-align: center;
+  color: var(--white);
+  background: var(--accent);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+}
+input[type="submit"]:hover, .button:hover { background: var(--plum-dark); }
+
+:focus-visible { outline: 3px solid #ffbf00; outline-offset: 2px; }
+
+.confirmation {
+  background: var(--plum-mid);
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+@media (min-width: 700px) {
+  form { padding: 2rem; }
+  .rating-option label { font-size: 1.2rem; }
+}
