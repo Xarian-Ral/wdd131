@@ -1,0 +1,187 @@
+@font-face {
+  font-family: "ITC Benguiat";
+  src: url("fonts/ITC Benguiat Book Regular/ITC.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f6efe3;
+  --ink: #1c1811;
+  --slate: #3c4653;
+  --parchment: #d9ccb0;
+  --glass: rgba(170, 170, 170, 0.28);
+  --glass-hover: rgba(170, 170, 170, 0.45);
+  --font: "ITC Benguiat", Georgia, serif;
+  --flip-time: 0.9s;
+  --chrome: 9.5rem;
+  --ratio: 0.75;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font);
+  overflow-x: hidden;
+}
+
+header {
+  min-height: 4.5rem;
+  padding: 0.5rem 7.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font);
+  font-weight: normal;
+  font-size: clamp(1.05rem, 3vw, 1.8rem);
+  line-height: 1.25;
+  color: var(--parchment);
+}
+
+main {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr 2.75rem;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 0.4rem;
+}
+
+footer { padding: 0.9rem; text-align: center; }
+#indicator {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.1rem;
+  color: var(--parchment);
+}
+
+.nav, .ctrl {
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: var(--glass);
+  color: var(--paper);
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.nav:hover, .ctrl:hover { background: var(--glass-hover); }
+.nav:focus-visible, .ctrl:focus-visible {
+  outline: 3px solid var(--parchment);
+  outline-offset: 2px;
+}
+
+.nav {
+  position: relative;
+  z-index: 100;
+  width: 2.75rem;
+  height: 5rem;
+  border-radius: 10px;
+  padding: 0;
+}
+.nav svg { width: 1.6rem; height: 1.6rem; }
+.nav:disabled { opacity: 0.25; cursor: default; }
+
+.music-controls {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ctrl {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  padding: 0;
+}
+.icon { width: 1.5rem; height: 1.5rem; }
+.icon-off { display: none; }
+.music-toggle[aria-pressed="false"] .icon-on { display: none; }
+.music-toggle[aria-pressed="false"] .icon-off { display: block; }
+
+.book {
+  position: relative;
+  justify-self: center;
+  width: min(100%, calc((100dvh - var(--chrome)) * var(--ratio)));
+  aspect-ratio: var(--ratio);
+  perspective: 2200px;
+}
+
+.leaf {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  visibility: visible;
+  opacity: 1;
+  transition:
+    transform var(--flip-time) cubic-bezier(0.645, 0.045, 0.355, 1),
+    opacity var(--flip-time) ease-in,
+    visibility 0s 0s;
+}
+
+.leaf img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--slate);
+  backface-visibility: hidden;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.leaf::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, #cdbf9f, var(--parchment));
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+
+.leaf.flipped {
+  transform: rotateY(-180deg);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform var(--flip-time) cubic-bezier(0.645, 0.045, 0.355, 1),
+    opacity var(--flip-time) ease-in,
+    visibility 0s var(--flip-time);
+}
+
+@media (max-width: 600px) {
+  :root { --chrome: 11rem; }
+  header { padding: 3.9rem 1rem 0.5rem; min-height: 0; }
+  main { grid-template-columns: 2.25rem 1fr 2.25rem; padding: 0 0.25rem; }
+  .nav { width: 2.25rem; height: 4rem; }
+  .nav svg { width: 1.3rem; height: 1.3rem; }
+}
+
+@media (min-width: 900px) {
+  main { grid-template-columns: 4rem 1fr 4rem; padding: 0 1.5rem; }
+  .nav { width: 4rem; height: 6rem; }
+  .nav svg { width: 2rem; height: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf, .leaf.flipped { transition: none; }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive flipbook of seven recovered Project Gestalt file entries from NieR Replicant, with background music.">
+  <title>Recovered Project Gestalt Files</title>
+  <link rel="stylesheet" href="styles/gestalt-style.css">
+</head>
+<body>
+  <div class="music-controls">
+    <button id="music-toggle" class="ctrl music-toggle" type="button" aria-pressed="false" aria-label="Background music" title="Toggle music">
+      <svg class="icon icon-on" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+        <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <svg class="icon icon-off" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+        <path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button id="track-skip" class="ctrl track-skip" type="button" aria-label="Next track" title="Next track">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 5l10 7-10 7V5z" fill="currentColor"/>
+        <path d="M18.5 5v14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <header>
+    <h1>Recovered Project Gestalt Files</h1>
+  </header>
+
+  <main>
+    <button id="prev" class="nav" type="button" aria-label="Previous entry">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div class="book" id="book">
+      <div class="leaf"><img src="images/entry1.png" alt="Project Gestalt file entry 1"></div>
+      <div class="leaf"><img src="images/entry2.png" alt="Project Gestalt file entry 2"></div>
+      <div class="leaf"><img src="images/entry3.png" alt="Project Gestalt file entry 3"></div>
+      <div class="leaf"><img src="images/entry4.png" alt="Project Gestalt file entry 4"></div>
+      <div class="leaf"><img src="images/entry5.png" alt="Project Gestalt file entry 5"></div>
+      <div class="leaf"><img src="images/entry6.png" alt="Project Gestalt file entry 6"></div>
+      <div class="leaf"><img src="images/entry7.png" alt="Project Gestalt file entry 7"></div>
+    </div>
+
+    <button id="next" class="nav" type="button" aria-label="Next entry">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </main>
+
+  <footer>
+    <p id="indicator" aria-live="polite">Entry 1 of 7</p>
+  </footer>
+
+  <script src="scripts/gestalt-script.js"></script>
+</body>
+</html>
